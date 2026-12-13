@@ -78,6 +78,14 @@ To get a red warning when the active GitHub account is wrong for a folder, list 
 ~/git       my-personal-user
 ```
 
+## Two Claude accounts
+
+`claude` uses the personal account and `claudio` the work one. They can run at the same time. Login, settings, history, memory, plugins and MCP servers are separate; `claudio` keeps its own in `~/.claude-work` and shows `WORK` in the status line.
+
+Log in once with `claudio auth login` (add `--sso` if your company uses it), then check the account with `claudio auth status`.
+
+Git, GitHub and AWS logins are still shared. VS Code and the desktop app don't use `claudio`.
+
 ## Changing things
 
 [chezmoi](https://www.chezmoi.io) copies the files under `home/` to your home directory.

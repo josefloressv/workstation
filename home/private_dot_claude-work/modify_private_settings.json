@@ -1,0 +1,5 @@
+#!/bin/bash
+# Claude Code writes to this file too, so only set the status line and keep the rest.
+settings=$(cat)
+[[ -n $settings ]] || settings='{}'
+/opt/homebrew/bin/jq '.statusLine = {type: "command", command: "bash ~/.claude/statusline-command.sh"}' <<<"$settings"
