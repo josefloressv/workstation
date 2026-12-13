@@ -52,6 +52,9 @@ fields=$(jq -r --arg us "$US" '
   ] | map(tostring) | join($us)')
 IFS=$US read -r dir model effort ctx h5 h5_left d7 d7_left cost <<<"$fields"
 
+# 0. Label for the work account (the `claudio` command)
+[[ ${claude_dir%/} == "$HOME/.claude-work" ]] && add "${bold}${orange}WORK${off}"
+
 # 1-3. Folder, git branch and state, Jira ticket
 if [[ -n $dir ]]; then
   segment="${bold}${cyan}${dir##*/}${off}"

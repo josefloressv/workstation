@@ -24,6 +24,11 @@ assm() {
 # --- Git ---
 alias lg='lazygit'
 
+# --- Claude Code ---
+# Claude Code with the work subscription. Its login, settings and history live in
+# ~/.claude-work, apart from the personal ones in ~/.claude.
+claudio() { CLAUDE_CONFIG_DIR="$HOME/.claude-work" claude "$@"; }
+
 # --- tmux ---
 # Attach to a session, creating it if needed: t [name]
 t() {
