@@ -1,0 +1,4 @@
+# Global defaults. A project's own mise.toml wins.
+# Terraform is deliberately absent: tfenv manages it.
+[tools]
+tflint = "latest"

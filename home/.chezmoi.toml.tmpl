@@ -1,0 +1,5 @@
+# Tells chezmoi to use this clone instead of ~/.local/share/chezmoi
+sourceDir = {{ .chezmoi.workingTree | quote }}
+
+[diff]
+    exclude = ["externals"]

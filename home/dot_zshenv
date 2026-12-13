@@ -1,0 +1,5 @@
+# Managed by chezmoi. Read by every zsh, so keep it tiny.
+
+# Granted has to be sourced to change the current shell's AWS credentials.
+export GRANTED_ALIAS_CONFIGURED=true # stops Granted from editing this file
+alias assume="source assume"

@@ -1,18 +1,19 @@
-#!/usr/bin/env bash
-# Usage: curl -fsSL https://raw.githubusercontent.com/you/workstation/main/bootstrap.sh | bash
-
+#!/bin/bash
+# New Mac: curl -fsSL https://raw.githubusercontent.com/josefloressv/workstation/main/bootstrap.sh | bash
 set -euo pipefail
 
-REPO_DIR="$HOME/.workstation"
+repo="${WORKSTATION_DIR:-$HOME/git/workstation}"
 
-echo "→ Cloning workstation repo..."
-git clone https://github.com/youruser/workstation "$REPO_DIR"
+if ! xcode-select -p >/dev/null 2>&1; then
+  xcode-select --install || true
+  echo "Finish installing the Command Line Tools in the window that opened, then run this again." >&2
+  exit 1
+fi
 
-echo "→ Running setup..."
-# bash "$REPO_DIR/setup/core.sh"
-bash "$REPO_DIR/setup/security.sh"
-# bash "$REPO_DIR/setup/cloud.sh"
-# bash "$REPO_DIR/setup/containers.sh"
-# bash "$REPO_DIR/setup/editors.sh"
+if [[ ! -d "$repo/.git" ]]; then
+  mkdir -p "$(dirname "$repo")"
+  git clone https://github.com/josefloressv/workstation.git "$repo"
+fi
 
-echo "✓ Done. Restart your shell."
+# When piped from curl, stdin is this script; installers need the real terminal.
+exec "$repo/install.sh" </dev/tty

@@ -1,0 +1,8 @@
+# Oh My Zsh is downloaded by chezmoi, refreshed at most weekly on `chezmoi apply`.
+# Its own auto-updater is turned off in dot_zshrc.
+[".oh-my-zsh"]
+    type = "archive"
+    url = "https://github.com/ohmyzsh/ohmyzsh/archive/master.tar.gz"
+    exact = true
+    stripComponents = 1
+    refreshPeriod = "168h"
